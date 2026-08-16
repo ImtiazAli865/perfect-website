@@ -1,5 +1,6 @@
 import Image from "next/image";
 import {
+  getCategoryFeatures,
   getCategoryFilenames,
   getCategorySlugs,
   getCategoryTitle,
@@ -24,7 +25,12 @@ export default async function Home() {
           src: await loadImage(slug, filename),
         }))
       );
-      return { slug, title: getCategoryTitle(slug), images };
+      return {
+        slug,
+        title: getCategoryTitle(slug),
+        features: getCategoryFeatures(slug),
+        images,
+      };
     })
   );
 
@@ -35,13 +41,13 @@ export default async function Home() {
           {logo && (
             <Image
               src={logo}
-              alt="Perfect logo"
+              alt="The Perfect logo"
               className="h-10 w-10 rounded-full object-cover"
               priority
             />
           )}
           <span className="text-xl font-semibold tracking-tight">
-            Perfect
+            The Perfect
           </span>
         </div>
         <nav className="flex gap-5 overflow-x-auto border-t border-stone-200 px-6 py-2.5 text-sm text-stone-600 sm:px-10">
@@ -65,7 +71,7 @@ export default async function Home() {
 
       <section className="border-b border-stone-200 px-6 py-16 text-center sm:px-10 sm:py-24">
         <h1 className="mx-auto max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">
-          Perfect
+          The Perfect
         </h1>
         <p className="mx-auto mt-4 max-w-xl text-lg text-stone-600">
           Quality home textile products — pillows, wash cloths, towels, bags
@@ -80,9 +86,19 @@ export default async function Home() {
             id={category.slug}
             className="mb-16 scroll-mt-28 last:mb-0"
           >
-            <h2 className="mb-6 text-2xl font-semibold tracking-tight">
+            <h2 className="mb-3 text-2xl font-semibold tracking-tight">
               {category.title}
             </h2>
+            {category.features.length > 0 && (
+              <ul className="mb-6 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-stone-600">
+                {category.features.map((feature) => (
+                  <li key={feature} className="flex items-center gap-1.5">
+                    <span className="h-1 w-1 rounded-full bg-stone-400" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            )}
             <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">
               {category.images.map((image) => (
                 <div
@@ -91,7 +107,7 @@ export default async function Home() {
                 >
                   <Image
                     src={image.src}
-                    alt={`${category.title} — Perfect`}
+                    alt={`${category.title} — The Perfect`}
                     className="h-auto w-full"
                     placeholder="blur"
                     sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -151,7 +167,7 @@ export default async function Home() {
       </section>
 
       <footer className="border-t border-stone-200 px-6 py-8 text-center text-sm text-stone-500 sm:px-10">
-        © {new Date().getFullYear()} Perfect. All rights reserved.
+        © {new Date().getFullYear()} The Perfect. All rights reserved.
       </footer>
     </div>
   );

@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Perfect | Home Textiles",
+  title: "The Perfect | Home Textiles",
   description:
-    "Perfect — quality home textile products including pillows, wash cloths, towels, bags and more.",
+    "The Perfect — quality home textile products including pillows, wash cloths, towels, bags and more.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
